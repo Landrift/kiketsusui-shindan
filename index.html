@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>気血水 体質診断 | あなたの体のタイプを知る</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #F7F4F0;
+      --white:    #FFFFFF;
+      --text:     #2C2420;
+      --text-mid: #6B5F5A;
+      --text-sub: #A89E99;
+      --border:   #EAE3DC;
+      --accent:   #C4907A;
+      --accent-bg:#FBF2EE;
+      --serif:    'Noto Serif JP', serif;
+      --sans:     'Noto Sans JP', sans-serif;
+    }
+
+    html { font-size: 16px; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    .wrap { max-width: 600px; margin: 0 auto; padding: 0 20px 60px; }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn .5s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Header ── */
+    .site-header {
+      text-align: center; padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border); margin-bottom: 40px;
+    }
+    .site-logo { font-family: var(--serif); font-size: 12px; letter-spacing: .35em; color: var(--accent); display: block; margin-bottom: 6px; }
+    .site-title { font-family: var(--serif); font-size: 20px; font-weight: 400; letter-spacing: .1em; }
+
+    /* ── Start ── */
+    .hero { text-align: center; margin-bottom: 36px; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: .3em; color: var(--accent); margin-bottom: 18px; display: block; }
+    .hero-heading { font-family: var(--serif); font-size: 28px; font-weight: 300; line-height: 1.65; margin-bottom: 20px; }
+    .hero-heading em { font-style: normal; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+    .hero-illust { width: 100px; height: 100px; margin: 0 auto 28px; border-radius: 50%; background: var(--accent-bg); border: 1.5px solid #EDD5C8; display: flex; align-items: center; justify-content: center; font-size: 44px; }
+    .hero-lead { font-size: 14px; line-height: 2.1; color: var(--text-mid); max-width: 440px; margin: 0 auto; }
+
+    /* Type grid */
+    .type-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin: 0 0 44px; }
+    .type-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 4px 12px; text-align: center; transition: box-shadow .2s, transform .2s; }
+    .type-card:hover { box-shadow: 0 4px 16px rgba(196,144,122,.15); transform: translateY(-2px); }
+    .tc-icon { font-size: 26px; display: block; margin-bottom: 8px; }
+    .tc-name { font-family: var(--serif); font-size: 13px; color: var(--text-mid); letter-spacing: .06em; }
+
+    /* Start info */
+    .start-info { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; margin-bottom: 36px; }
+    .info-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-child { padding-top: 0; }
+    .info-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-bg); border: 1px solid #EDD5C8; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--accent); flex-shrink: 0; font-family: var(--serif); }
+    .info-text { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+
+    .btn-start { display: block; width: 100%; max-width: 280px; margin: 0 auto; background: var(--accent); border: none; color: #fff; font-family: var(--serif); font-size: 15px; letter-spacing: .2em; padding: 17px 0; border-radius: 999px; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; box-shadow: 0 4px 16px rgba(196,144,122,.3); }
+    .btn-start:hover { background: #B07865; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,144,122,.4); }
+    .start-note { text-align: center; font-size: 11px; color: var(--text-sub); margin-top: 16px; line-height: 1.9; }
+
+    /* ── Question ── */
+    .q-header { margin-bottom: 32px; }
+    .q-progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .q-progress-label { font-size: 12px; color: var(--text-sub); letter-spacing: .05em; }
+    .q-bar-track { width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .q-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #E0B4A0); transition: width .4s ease; }
+    .q-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 36px 28px 32px; margin-bottom: 16px; box-shadow: 0 2px 16px rgba(44,36,32,.05); }
+    .q-eyebrow { font-size: 10px; letter-spacing: .3em; color: var(--accent); margin-bottom: 16px; display: block; }
+    .q-text { font-family: var(--serif); font-size: 18px; font-weight: 400; line-height: 1.85; margin-bottom: 32px; }
+    .ans-list { display: flex; flex-direction: column; gap: 10px; }
+    .btn-ans { background: #FDFCFB; border: 1.5px solid var(--border); color: var(--text-mid); font-family: var(--sans); font-size: 14px; letter-spacing: .03em; padding: 16px 20px; border-radius: 12px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 14px; transition: all .2s; }
+    .btn-ans:hover { border-color: var(--accent); background: var(--accent-bg); color: var(--text); }
+    .ans-dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--white); flex-shrink: 0; transition: all .2s; }
+    .btn-ans:hover .ans-dot { border-color: var(--accent); background: var(--accent); }
+    .btn-back { background: none; border: none; color: var(--text-sub); font-size: 13px; cursor: pointer; padding: 8px 0; display: inline-flex; align-items: center; gap: 6px; transition: color .2s; font-family: var(--sans); }
+    .btn-back:hover { color: var(--text-mid); }
+
+    /* ── Loading ── */
+    #screen-loading { padding: 80px 0; text-align: center; }
+    .loading-ring { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: spin 1s linear infinite; margin: 0 auto 28px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-family: var(--serif); font-size: 15px; letter-spacing: .18em; color: var(--text-mid); }
+
+    /* ── Result ── */
+    .res-hero { border-radius: 20px; padding: 44px 32px 40px; text-align: center; margin-bottom: 20px; position: relative; overflow: hidden; }
+    .res-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.6) 0%, transparent 65%); pointer-events: none; }
+    .res-icon-wrap { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,.5); border: 1.5px solid rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 20px; position: relative; z-index: 1; }
+    .res-label { font-size: 10px; letter-spacing: .35em; color: rgba(44,36,32,.55); margin-bottom: 8px; display: block; position: relative; z-index: 1; }
+    .res-name { font-family: var(--serif); font-size: 40px; font-weight: 400; letter-spacing: .08em; margin-bottom: 4px; position: relative; z-index: 1; }
+    .res-reading { font-size: 13px; letter-spacing: .28em; color: var(--text-mid); margin-bottom: 22px; position: relative; z-index: 1; }
+    .res-catch { font-family: var(--serif); font-size: 14px; line-height: 2.1; color: var(--text-mid); white-space: pre-line; position: relative; z-index: 1; }
+
+    .res-sec { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; margin-bottom: 14px; }
+    .res-sec-title { font-size: 10px; letter-spacing: .3em; color: var(--accent); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .res-sec-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .res-desc { font-size: 14px; line-height: 2.1; color: var(--text-mid); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 14px; border-radius: 999px; font-size: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text-mid); }
+
+    .adv-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .adv-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .adv-item:first-child { padding-top: 0; }
+    .adv-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-bg); border: 1px solid #EDD5C8; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .adv-label { font-size: 10px; letter-spacing: .1em; color: var(--accent); display: block; margin-bottom: 4px; }
+    .adv-body { font-size: 13px; line-height: 1.85; color: var(--text-mid); }
+
+    .sbar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .sbar:last-child { margin-bottom: 0; }
+    .sbar-name { width: 40px; font-size: 12px; color: var(--text-sub); text-align: right; flex-shrink: 0; }
+    .sbar-track { flex: 1; height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .sbar-fill { height: 100%; border-radius: 999px; transition: width 1s ease; }
+    .sbar-val { width: 32px; font-size: 11px; color: var(--text-sub); flex-shrink: 0; }
+
+    .kampo-box { background: var(--accent-bg); border: 1px solid #EDD5C8; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px; }
+    .kampo-label { font-size: 10px; letter-spacing: .2em; color: var(--accent); display: block; margin-bottom: 8px; }
+    .kampo-val { font-family: var(--serif); font-size: 14px; color: var(--text-mid); line-height: 1.9; }
+
+    .disclaimer { font-size: 11px; color: var(--text-sub); text-align: center; line-height: 2; margin-bottom: 20px; }
+
+    .res-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-share { background: var(--accent); border: none; color: #fff; font-size: 14px; letter-spacing: .12em; padding: 16px; border-radius: 12px; cursor: pointer; font-family: var(--sans); transition: background .2s, transform .2s; }
+    .btn-share:hover { background: #B07865; transform: translateY(-1px); }
+    .btn-retry { background: var(--white); border: 1.5px solid var(--border); color: var(--text-mid); font-size: 14px; letter-spacing: .1em; padding: 16px; border-radius: 12px; cursor: pointer; font-family: var(--sans); transition: border-color .2s, color .2s; }
+    .btn-retry:hover { border-color: var(--accent); color: var(--text); }
+
+    .subtype-banner { display: flex; align-items: center; gap: 12px; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+    .subtype-icon { font-size: 22px; flex-shrink: 0; }
+    .subtype-text { font-size: 12px; color: var(--text-mid); line-height: 1.7; }
+    .subtype-text strong { font-family: var(--serif); color: var(--text); font-size: 14px; }
+
+    @media (max-width: 400px) {
+      .q-card { padding: 28px 20px; }
+      .q-text { font-size: 16px; }
+      .res-name { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ START ══════════ -->
+<div class="screen active" id="screen-start">
+  <div class="wrap">
+    <header class="site-header">
+      <span class="site-logo">KI · KETSU · SUI</span>
+      <div class="site-title">気血水 体質診断</div>
+    </header>
+
+    <div class="hero">
+      <span class="hero-eyebrow">BODY TYPE DIAGNOSIS</span>
+      <h1 class="hero-heading">あなたの体質は、<br><em>どのタイプ</em>ですか？</h1>
+      <div class="hero-illust">🌿</div>
+      <p class="hero-lead">東洋医学の「気・血・水」の考え方をもとに、15の質問であなたの体質タイプを診断します。不調の原因を知ることが、養生の第一歩です。</p>
+    </div>
+
+    <div class="type-grid">
+      <div class="type-card"><span class="tc-icon">🌱</span><div class="tc-name">気虚</div></div>
+      <div class="type-card"><span class="tc-icon">🍃</span><div class="tc-name">気滞</div></div>
+      <div class="type-card"><span class="tc-icon">🌹</span><div class="tc-name">瘀血</div></div>
+      <div class="type-card"><span class="tc-icon">🌙</span><div class="tc-name">血虚</div></div>
+      <div class="type-card"><span class="tc-icon">💧</span><div class="tc-name">水滞</div></div>
+    </div>
+
+    <div class="start-info">
+      <div class="info-row"><div class="info-num">1</div><div class="info-text">15の質問に「はい・どちらでもない・いいえ」で答えます</div></div>
+      <div class="info-row"><div class="info-num">2</div><div class="info-text">回答をもとに5タイプの中からあなたの体質を判定します</div></div>
+      <div class="info-row"><div class="info-num">3</div><div class="info-text">タイプに合った養生法・食事・漢方薬の参考情報をお届けします</div></div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">診断をはじめる</button>
+    <p class="start-note">所要時間：約3分 ／ 全15問<br>※ 本ツールは医療診断ではありません</p>
+  </div>
+</div>
+
+<!-- ══════════ QUESTION ══════════ -->
+<div class="screen" id="screen-question">
+  <div class="wrap">
+    <header class="site-header">
+      <span class="site-logo">KI · KETSU · SUI</span>
+      <div class="site-title">気血水 体質診断</div>
+    </header>
+    <div class="q-header">
+      <div class="q-progress-row">
+        <span class="q-progress-label" id="prog-label">Q1 / 15</span>
+        <span class="q-progress-label" id="prog-pct">0%</span>
+      </div>
+      <div class="q-bar-track"><div class="q-bar-fill" id="prog-bar" style="width:0%"></div></div>
+    </div>
+    <div class="q-card">
+      <span class="q-eyebrow" id="q-num">QUESTION 01</span>
+      <p class="q-text" id="q-text"></p>
+      <div class="ans-list">
+        <button class="btn-ans" onclick="answer(2)"><div class="ans-dot"></div><span>はい、よく当てはまる</span></button>
+        <button class="btn-ans" onclick="answer(1)"><div class="ans-dot"></div><span>どちらともいえない</span></button>
+        <button class="btn-ans" onclick="answer(0)"><div class="ans-dot"></div><span>いいえ、当てはまらない</span></button>
+      </div>
+    </div>
+    <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← 前の質問に戻る</button>
+  </div>
+</div>
+
+<!-- ══════════ LOADING ══════════ -->
+<div class="screen" id="screen-loading">
+  <div class="wrap" style="padding-top:80px;text-align:center">
+    <div class="loading-ring"></div>
+    <p class="loading-text">体質を診断しています</p>
+  </div>
+</div>
+
+<!-- ══════════ RESULT ══════════ -->
+<div class="screen" id="screen-result">
+  <div class="wrap">
+    <header class="site-header">
+      <span class="site-logo">KI · KETSU · SUI</span>
+      <div class="site-title">診断結果</div>
+    </header>
+
+    <div class="res-hero" id="res-hero">
+      <div class="res-icon-wrap" id="res-icon"></div>
+      <span class="res-label">あなたの体質タイプ</span>
+      <div class="res-name"    id="res-name"></div>
+      <div class="res-reading" id="res-reading"></div>
+      <div class="res-catch"   id="res-catch"></div>
+    </div>
+
+    <div class="subtype-banner" id="subtype-banner">
+      <span class="subtype-icon" id="sub-icon"></span>
+      <div class="subtype-text">副タイプ：<strong id="sub-name"></strong><br><span id="sub-note"></span></div>
+    </div>
+
+    <div class="res-sec"><div class="res-sec-title">ABOUT YOUR TYPE</div><p class="res-desc" id="res-desc"></p></div>
+    <div class="res-sec"><div class="res-sec-title">代表的な症状</div><div class="tags" id="res-symptoms"></div></div>
+    <div class="res-sec"><div class="res-sec-title">養生アドバイス</div><div id="res-advice"></div></div>
+    <div class="res-sec"><div class="res-sec-title">気血水バランス</div><div id="res-scores"></div></div>
+
+    <div class="kampo-box"><span class="kampo-label">参考 漢方薬</span><div class="kampo-val" id="res-kampo"></div></div>
+    <p class="disclaimer">本診断は参考情報の提供を目的としており、医療診断ではありません。<br>気になる症状がある場合は、医師・薬剤師にご相談ください。</p>
+    <div class="res-actions">
+      <button class="btn-share" onclick="shareResult()">結果をシェアする</button>
+      <button class="btn-retry" onclick="startQuiz()">もう一度診断する</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  { text: '少し動いただけで疲れやすく、横になりたくなることがよくある',                    type: 'kikyo'  },
+  { text: '声が小さくなりがちで、風邪をひきやすく治りにくいと感じる',                    type: 'kikyo'  },
+  { text: '食後にだるくなりやすく、食欲がわかないことがある',                            type: 'kikyo'  },
+  { text: 'ストレスを感じると、お腹が張ったりため息が多くなる',                          type: 'kitai'  },
+  { text: '気分の上下が激しく、イライラや不安が続くことが多い',                          type: 'kitai'  },
+  { text: 'のどに何かつかえる感じや、胸がもやもやすることがある',                        type: 'kitai'  },
+  { text: '肩こりや頭痛が慢性的で、いつも決まった場所が痛む',                            type: 'oketsu' },
+  { text: '肌にシミやくすみが多く、顔色が暗い・青紫がかっていると感じる',                type: 'oketsu' },
+  { text: '生理痛が強い・経血に塊が混じる（女性）または夜になると体の痛みが増す（男性）', type: 'oketsu' },
+  { text: '顔色が青白く、立ちくらみやめまいを感じることがある',                          type: 'kekkyo' },
+  { text: '髪が抜けやすい・爪が割れやすい・肌がかさかさと乾燥しやすい',                  type: 'kekkyo' },
+  { text: '眠りが浅い・夢をよく見る・動悸を感じることがある',                            type: 'kekkyo' },
+  { text: '手足や顔がむくみやすく、体が重だるい感じがする',                              type: 'suitai' },
+  { text: '雨の日や低気圧のときに、頭痛やめまいが悪化しやすい',                          type: 'suitai' },
+  { text: '下痢や軟便になりやすく、冷えると胃腸の調子が崩れる',                          type: 'suitai' },
+];
+
+const TYPES = {
+  kikyo:  { name:'気虚', reading:'き　き　ょ', icon:'🌱', bg:'#FDF6E8', border:'#F0D898',
+    catch:'大地に根を張る若木のように\nあなたには静かな充電の時間が必要です',
+    desc:'気のエネルギーが不足している状態です。現代社会の忙しさの中で、心と体が知らず知らずのうちに疲弊しているサインかもしれません。自分を大切にし、ゆっくり休む時間を作ることが回復の第一歩です。',
+    symptoms:['疲れやすく回復が遅い','風邪をひきやすい','食欲不振・消化不良','息切れ・倦怠感','汗をかきやすい','声が小さい'],
+    advice:[['🥗','おすすめ食材','山芋・かぼちゃ・さつまいも・鶏肉・豆類など「補気」の食材を積極的に取り入れましょう'],['🧘','生活習慣','早寝早起きを心がけ、無理をしないことが最大の養生。軽いストレッチで気の巡りを促して'],['⚠️','避けること','過労・夜更かし・冷たいものの摂りすぎ・極端なダイエット']],
+    kampo:'補中益気湯・六君子湯・四君子湯', color:'#C49A28' },
+  kitai:  { name:'気滞', reading:'き　た　い', icon:'🍃', bg:'#EEF5EA', border:'#B8D8AC',
+    catch:'風に揺れる葦のように\nあなたの気は流れることを求めています',
+    desc:'気の流れが滞り、精神的なストレスが体に影響している状態です。感情を溜め込んだ状態が続くと、心身にさまざまな不調として現れます。気持ちを解放し、楽しいことで心をほぐしましょう。',
+    symptoms:['ストレスによる腹部膨満','イライラ・情緒不安定','のどのつかえ感','ため息が多い','胸の張り・痛み','便秘と下痢を繰り返す'],
+    advice:[['🍊','おすすめ食材','柑橘類・ミント・セロリ・ジャスミン茶など、香りのある食材で気の巡りを促しましょう'],['🌸','生活習慣','深呼吸・軽い有酸素運動・アロマテラピー。好きなことをする自分だけの時間を大切に'],['⚠️','避けること','感情の抑圧・過度なストレス・アルコールの飲みすぎ・深夜の食事']],
+    kampo:'加味逍遙散・柴胡桂枝湯・半夏厚朴湯', color:'#4A8A38' },
+  oketsu: { name:'瘀血', reading:'お　け　つ', icon:'🌹', bg:'#FBEEF0', border:'#ECC0C8',
+    catch:'滞った川を再び流れさせるように\n血の巡りを整える時がきています',
+    desc:'血の流れが滞っている状態です。慢性的な痛みや肌のくすみ、女性の場合は月経トラブルとして現れることが多いです。体を温め、血液循環を促すことが改善の鍵となります。',
+    symptoms:['慢性的な肩こり・頭痛','シミ・くすみ・顔色が暗い','生理痛・経血の塊','冷えのぼせ','あざができやすい','同じ場所が痛む'],
+    advice:[['🐟','おすすめ食材','玉ねぎ・黒きくらげ・青魚・サーモン・酢を活用した料理で血流を促進しましょう'],['🛁','生活習慣','ウォーキングやヨガなど適度な運動、毎日の入浴で体を温める。軽いマッサージも効果的'],['⚠️','避けること','冷え・運動不足・脂っこい食事・長時間同じ姿勢・喫煙']],
+    kampo:'桂枝茯苓丸・当帰芍薬散・桃核承気湯', color:'#C45A70' },
+  kekkyo: { name:'血虚', reading:'け　っ　き　ょ', icon:'🌙', bg:'#F2EEF8', border:'#C8B8E0',
+    catch:'夜空に輝く月が満ちるように\nあなたの体は潤いと栄養を求めています',
+    desc:'血の量が不足している状態です。栄養が全身に行き届かず、顔色の悪さや乾燥、睡眠の質の低下として現れます。特に女性や過労が続く方に多く見られる体質です。',
+    symptoms:['顔色が青白い・くすんでいる','めまい・立ちくらみ','髪の抜け毛・爪のもろさ','眠りが浅い・夢が多い','目の疲れ・乾き','動悸・息切れ'],
+    advice:[['🥬','おすすめ食材','レバー・ほうれん草・黒豆・なつめ・いちご・ぶどうなど鉄分・葉酸が豊富な食材を積極的に'],['😴','生活習慣','規則正しい睡眠と無理のない運動が大切。目を休ませ、温活を心がけましょう'],['⚠️','避けること','睡眠不足・過労・辛すぎる食事・過度なダイエット・目の酷使']],
+    kampo:'四物湯・当帰芍薬散・帰脾湯', color:'#7A58B0' },
+  suitai: { name:'水滞', reading:'す　い　た　い', icon:'💧', bg:'#E8F4F8', border:'#A8CCD8',
+    catch:'清らかな水が滞りなく流れるように\n体の水分バランスを整えましょう',
+    desc:'体内の水分代謝が滞っている状態です。余分な水分が体に溜まり、むくみや重だるさ、気圧の変化への敏感さとして現れます。水の流れを促す生活習慣が大切です。',
+    symptoms:['手足・顔のむくみ','体の重だるさ','低気圧・雨の日に悪化','めまい・頭重感','下痢・軟便','冷えやすい'],
+    advice:[['🌾','おすすめ食材','はとむぎ・小豆・とうもろこし・冬瓜・しょうがなど利水・温め効果のある食材を取り入れて'],['🏃','生活習慣','適度な発汗（ウォーキング・入浴）が効果的。冷えない服装を心がけ、水分は常温以上で'],['⚠️','避けること','冷たい飲み物・塩分の摂りすぎ・運動不足・長時間の座り仕事・多量の水分']],
+    kampo:'五苓散・防已黄耆湯・茯苓飲', color:'#3A8AA0' },
+};
+
+let cur = 0, scores = {}, answers = [];
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function startQuiz() {
+  cur = 0;
+  scores = { kikyo:0, kitai:0, oketsu:0, kekkyo:0, suitai:0 };
+  answers = Array(questions.length).fill(undefined);
+  renderQ();
+  show('screen-question');
+}
+
+function renderQ() {
+  const n = cur + 1;
+  document.getElementById('q-num').textContent   = 'QUESTION ' + String(n).padStart(2,'0');
+  document.getElementById('q-text').textContent  = questions[cur].text;
+  document.getElementById('prog-label').textContent = `Q${n} / ${questions.length}`;
+  const pct = Math.round((cur / questions.length) * 100);
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width  = pct + '%';
+  document.getElementById('btn-back').style.display = cur > 0 ? 'inline-flex' : 'none';
+  const card = document.querySelector('.q-card');
+  card.style.animation = 'none';
+  requestAnimationFrame(() => { card.style.animation = 'fadeIn .4s ease'; });
+}
+
+function answer(val) {
+  if (answers[cur] !== undefined) scores[questions[cur].type] -= answers[cur];
+  answers[cur] = val;
+  scores[questions[cur].type] += val;
+  cur++;
+  if (cur >= questions.length) { showLoading(); } else { renderQ(); }
+}
+
+function goBack() {
+  if (cur <= 0) return;
+  cur--;
+  if (answers[cur] !== undefined) { scores[questions[cur].type] -= answers[cur]; answers[cur] = undefined; }
+  renderQ();
+}
+
+function showLoading() {
+  show('screen-loading');
+  setTimeout(showResult, 1800);
+}
+
+function showResult() {
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const [topKey] = sorted[0];
+  const [subKey, subScore] = sorted[1];
+  const t = TYPES[topKey];
+  const s = TYPES[subKey];
+  const MAX = 6;
+  const labels = { kikyo:'気虚', kitai:'気滞', oketsu:'瘀血', kekkyo:'血虚', suitai:'水滞' };
+
+  const hero = document.getElementById('res-hero');
+  hero.style.background = t.bg;
+  hero.style.border = `1px solid ${t.border}`;
+  document.getElementById('res-icon').textContent    = t.icon;
+  document.getElementById('res-name').textContent    = t.name;
+  document.getElementById('res-reading').textContent = t.reading;
+  document.getElementById('res-catch').textContent   = t.catch;
+
+  const banner = document.getElementById('subtype-banner');
+  if (subScore >= 2) {
+    document.getElementById('sub-icon').textContent = s.icon;
+    document.getElementById('sub-name').textContent = s.name;
+    document.getElementById('sub-note').textContent = `${s.name}の傾向も見られます。複合タイプとしてケアを意識しましょう。`;
+    banner.style.display = 'flex';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  document.getElementById('res-desc').textContent = t.desc;
+  document.getElementById('res-symptoms').innerHTML = t.symptoms.map(s => `<span class="tag">${s}</span>`).join('');
+  document.getElementById('res-advice').innerHTML = t.advice.map(([icon,label,text]) =>
+    `<div class="adv-item"><div class="adv-icon">${icon}</div><div><span class="adv-label">${label}</span><div class="adv-body">${text}</div></div></div>`
+  ).join('');
+  document.getElementById('res-scores').innerHTML = sorted.map(([key,sc]) =>
+    `<div class="sbar"><div class="sbar-name">${labels[key]}</div><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:${TYPES[key].color}" data-w="${(sc/MAX*100).toFixed(1)}%"></div></div><div class="sbar-val">${sc}/${MAX}</div></div>`
+  ).join('');
+  document.getElementById('res-kampo').textContent = t.kampo;
+
+  show('screen-result');
+  setTimeout(() => { document.querySelectorAll('.sbar-fill').forEach(el => { el.style.width = el.dataset.w; }); }, 350);
+}
+
+function shareResult() {
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const t = TYPES[sorted[0][0]];
+  const text = `【気血水 体質診断】\n\n私の体質タイプは「${t.icon} ${t.name}」でした！\n\n${t.catch}\n\n#気血水診断 #東洋医学 #体質診断`;
+  if (navigator.share) { navigator.share({ text }); }
+  else { navigator.clipboard?.writeText(text).then(() => alert('クリップボードにコピーしました')); }
+}
+</script>
+</body>
+</html>
