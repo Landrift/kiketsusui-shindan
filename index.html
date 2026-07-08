@@ -68,20 +68,29 @@
     .btn-start:hover { background: #7A6045; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(154,123,90,.4); }
     .start-note { text-align: center; font-size: 11px; color: var(--text-sub); margin-top: 16px; line-height: 1.9; }
 
-    /* ── Question ── */
-    .q-header { margin-bottom: 32px; }
+    /* ── Question (page form) ── */
+    .q-header { margin-bottom: 24px; }
     .q-progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .q-progress-label { font-size: 12px; color: var(--text-sub); letter-spacing: .05em; }
     .q-bar-track { width: 100%; height: 3px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .q-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #C4A88A); transition: width .4s ease; }
-    .q-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 36px 28px 32px; margin-bottom: 16px; box-shadow: 0 2px 16px rgba(44,36,32,.05); }
-    .q-eyebrow { font-size: 10px; letter-spacing: .3em; color: var(--accent); margin-bottom: 16px; display: block; }
-    .q-text { font-family: var(--serif); font-size: 18px; font-weight: 400; line-height: 1.85; margin-bottom: 32px; }
-    .ans-list { display: flex; flex-direction: column; gap: 10px; }
-    .btn-ans { background: #FDFCFB; border: 1.5px solid var(--border); color: var(--text-mid); font-family: var(--sans); font-size: 14px; letter-spacing: .03em; padding: 16px 20px; border-radius: 12px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 14px; transition: all .2s; }
-    .btn-ans:hover { border-color: var(--accent); background: var(--accent-bg); color: var(--text); }
-    .ans-dot { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--white); flex-shrink: 0; transition: all .2s; }
-    .btn-ans:hover .ans-dot { border-color: var(--accent); background: var(--accent); }
+    .q-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #C4A88A); transition: width .5s ease; }
+    .page-theme-label { font-family: var(--serif); font-size: 13px; color: var(--accent); letter-spacing: .12em; }
+
+    .q-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .q-item { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 14px; transition: border-color .2s; }
+    .q-item.answered { border-color: #D4C8B8; }
+    .q-num-badge { font-size: 10px; letter-spacing: .12em; color: var(--text-sub); margin-bottom: 6px; }
+    .q-item-text { font-family: var(--serif); font-size: 14px; line-height: 1.75; color: var(--text); margin-bottom: 12px; }
+    .q-item-note { font-size: 11px; color: var(--text-sub); line-height: 1.7; margin: -4px 0 10px; padding: 8px 10px; background: var(--bg); border-radius: 6px; border-left: 2px solid var(--border); }
+    .q-item-opts { display: flex; gap: 6px; }
+    .opt-btn { flex: 1; padding: 9px 4px; border-radius: 8px; border: 1.5px solid var(--border); background: #FDFCFB; color: var(--text-mid); font-size: 12px; cursor: pointer; transition: all .18s; font-family: var(--sans); text-align: center; line-height: 1.3; }
+    .opt-btn:hover { border-color: var(--accent); background: var(--accent-bg); color: var(--text); }
+    .opt-btn.sel { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+    .page-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-next { display: block; width: 100%; background: #C8BFB4; border: none; color: #fff; font-family: var(--serif); font-size: 15px; letter-spacing: .15em; padding: 16px 0; border-radius: 12px; cursor: not-allowed; transition: background .25s, transform .2s; }
+    .btn-next.ready { background: var(--accent); cursor: pointer; }
+    .btn-next.ready:hover { background: #7A6045; transform: translateY(-1px); }
     .btn-back { background: none; border: none; color: var(--text-sub); font-size: 13px; cursor: pointer; padding: 8px 0; display: inline-flex; align-items: center; gap: 6px; transition: color .2s; font-family: var(--sans); }
     .btn-back:hover { color: var(--text-mid); }
 
@@ -140,8 +149,8 @@
     .subtype-text strong { font-family: var(--serif); color: var(--text); font-size: 14px; }
 
     @media (max-width: 400px) {
-      .q-card { padding: 28px 20px; }
-      .q-text { font-size: 16px; }
+      .q-item-text { font-size: 13px; }
+      .opt-btn { font-size: 11px; padding: 8px 2px; }
       .res-name { font-size: 32px; }
     }
   </style>
@@ -172,13 +181,13 @@
     </div>
 
     <div class="start-info">
-      <div class="info-row"><div class="info-num">1</div><div class="info-text">15の質問に「はい・どちらでもない・いいえ」で答えます</div></div>
-      <div class="info-row"><div class="info-num">2</div><div class="info-text">回答をもとに5タイプの中からあなたの体質を判定します</div></div>
+      <div class="info-row"><div class="info-num">1</div><div class="info-text">18の質問に「はい・どちらでもない・いいえ」で答えます（3ページ×6問）</div></div>
+      <div class="info-row"><div class="info-num">2</div><div class="info-text">気・血・水のバランスと体力傾向から体質タイプを判定します</div></div>
       <div class="info-row"><div class="info-num">3</div><div class="info-text">タイプに合った養生法・食事・漢方薬の参考情報をお届けします</div></div>
     </div>
 
     <button class="btn-start" onclick="startQuiz()">診断をはじめる</button>
-    <p class="start-note">所要時間：約3分 ／ 全15問<br>※ 本ツールは医療診断ではありません</p>
+    <p class="start-note">所要時間：約4分 ／ 全18問<br>※ 本ツールは医療診断ではありません</p>
   </div>
 </div>
 
@@ -191,21 +200,16 @@
     </header>
     <div class="q-header">
       <div class="q-progress-row">
-        <span class="q-progress-label" id="prog-label">Q1 / 15</span>
-        <span class="q-progress-label" id="prog-pct">0%</span>
+        <span class="q-progress-label" id="page-indicator">PAGE 1 / 3</span>
+        <span class="page-theme-label" id="page-theme"></span>
       </div>
       <div class="q-bar-track"><div class="q-bar-fill" id="prog-bar" style="width:0%"></div></div>
     </div>
-    <div class="q-card">
-      <span class="q-eyebrow" id="q-num">QUESTION 01</span>
-      <p class="q-text" id="q-text"></p>
-      <div class="ans-list">
-        <button class="btn-ans" onclick="answer(2)"><div class="ans-dot"></div><span>はい、よく当てはまる</span></button>
-        <button class="btn-ans" onclick="answer(1)"><div class="ans-dot"></div><span>どちらともいえない</span></button>
-        <button class="btn-ans" onclick="answer(0)"><div class="ans-dot"></div><span>いいえ、当てはまらない</span></button>
-      </div>
+    <div id="q-list" class="q-list"></div>
+    <div class="page-actions">
+      <button class="btn-next" id="btn-next" onclick="nextPage()">次のページへ →</button>
+      <button class="btn-back" id="btn-prev" onclick="prevPage()" style="display:none">← 前のページに戻る</button>
     </div>
-    <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← 前の質問に戻る</button>
   </div>
 </div>
 
@@ -258,21 +262,34 @@
 
 <script>
 const questions = [
-  { text: '少し動いただけで疲れやすく、横になりたくなることがよくある',                    type: 'kikyo'  },
-  { text: '声が小さくなりがちで、風邪をひきやすく治りにくいと感じる',                    type: 'kikyo'  },
-  { text: '食後にだるくなりやすく、食欲がわかないことがある',                            type: 'kikyo'  },
-  { text: 'ストレスを感じると、お腹が張ったりため息が多くなる',                          type: 'kitai'  },
-  { text: '気分の上下が激しく、イライラや不安が続くことが多い',                          type: 'kitai'  },
-  { text: 'のどに何かつかえる感じや、胸がもやもやすることがある',                        type: 'kitai'  },
-  { text: '肩こりや頭痛が慢性的で、いつも決まった場所が痛む',                            type: 'oketsu' },
-  { text: '肌にシミやくすみが多く、顔色が暗い・青紫がかっていると感じる',                type: 'oketsu' },
-  { text: '生理痛が強い・経血に塊が混じる（女性）または夜になると体の痛みが増す（男性）', type: 'oketsu' },
+  // Page 1: 気
+  { text: '疲れやすく、体が重だるく感じる',                                              type: 'kikyo'  },
+  { text: '体調を崩しやすく、体調不良が長引く',                                          type: 'kikyo'  },
+  { text: '食欲があまりなく、食べた後にだるさを感じる',                                  type: 'kikyo'  },
+  { text: 'ため息が多く、お腹の張りを感じる',                                            type: 'kitai'  },
+  { text: 'イライラしたり不安になることが多い',                                          type: 'kitai'  },
+  { text: '喉のつかえを感じたり、胸のあたりがもやもやする',                              type: 'kitai'  },
+  // Page 2: 血
+  { text: '慢性的に肩が凝ったり、頭痛がある',                                            type: 'oketsu' },
+  { text: 'くすみやシミなど肌の血色が悪いと感じる',                                      type: 'oketsu' },
+  { text: '生理痛が重く、経血に塊が混じることが多い',                                    type: 'oketsu',
+    note: '※男性の場合は慢性的な痛みや血行不良を感じる場合「はい」を選択ください' },
   { text: '顔色が青白く、立ちくらみやめまいを感じることがある',                          type: 'kekkyo' },
-  { text: '髪が抜けやすい・爪が割れやすい・肌がかさかさと乾燥しやすい',                  type: 'kekkyo' },
-  { text: '眠りが浅い・夢をよく見る・動悸を感じることがある',                            type: 'kekkyo' },
+  { text: '肌が乾燥しやすく、爪が割れやすい',                                            type: 'kekkyo' },
+  { text: '眠りが浅く、夢をよく見る',                                                    type: 'kekkyo' },
+  // Page 3: 水・虚実
   { text: '手足や顔がむくみやすく、体が重だるい感じがする',                              type: 'suitai' },
-  { text: '雨の日や低気圧のときに、頭痛やめまいが悪化しやすい',                          type: 'suitai' },
-  { text: '下痢や軟便になりやすく、冷えると胃腸の調子が崩れる',                          type: 'suitai' },
+  { text: '雨の日や低気圧のときに体調が悪くなる',                                        type: 'suitai' },
+  { text: '軟便になりやすく、冷えると胃腸の調子が悪くなる',                              type: 'suitai' },
+  { text: '他人よりも体が丈夫で、体力には自信がある',                                    type: 'jitsukyo' },
+  { text: '食事を多く摂りがちで、お腹周りの脂肪がつきやすく便秘になりやすい',            type: 'jitsukyo' },
+  { text: '汗をかきやすく、体は柔らかいほうだ',                                          type: 'jitsukyo' },
+];
+
+const PAGES_CONFIG = [
+  { title: '気｜エネルギー・精神', range: [0,  5] },
+  { title: '血｜血行・栄養',       range: [6,  11] },
+  { title: '水・体力',             range: [12, 17] },
 ];
 
 const TYPES = {
@@ -339,10 +356,20 @@ const KAMPO_INFO = {
   shimotsu: { name:'四物湯', num:'④',
     target:'栄養不足のカサカサ型・代謝低下によるたるみに',
     skin:'深刻な乾燥・ツヤ不足・髪のパサつきにも働きかけます' },
+  boio:     { name:'防己黄耆湯', num:'⑤',
+    target:'虚証の水太り・多汗・体のやわらかい冷えむくみタイプに',
+    skin:'水分代謝の改善・むくみ由来のくすみにも働きかけます' },
+  bofutsu:  { name:'防風通聖散', num:'⑥',
+    target:'実証の腹部肥満・過食体質・便秘がちなタイプに',
+    skin:'代謝向上・老廃物排出・肌荒れ改善にも働きかけます' },
 };
 
-let cur = 0, scores = {}, answers = [];
+/* ── State ── */
+let curPage = 0;
+let answers = Array(18).fill(undefined);
+let scores  = {};
 
+/* ── Navigation ── */
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -350,40 +377,70 @@ function show(id) {
 }
 
 function startQuiz() {
-  cur = 0;
-  scores = { kikyo:0, kitai:0, oketsu:0, kekkyo:0, suitai:0 };
-  answers = Array(questions.length).fill(undefined);
-  renderQ();
+  curPage  = 0;
+  answers  = Array(18).fill(undefined);
+  scores   = { kikyo:0, kitai:0, oketsu:0, kekkyo:0, suitai:0, jitsukyo:0 };
+  renderPage();
   show('screen-question');
 }
 
-function renderQ() {
-  const n = cur + 1;
-  document.getElementById('q-num').textContent   = 'QUESTION ' + String(n).padStart(2,'0');
-  document.getElementById('q-text').textContent  = questions[cur].text;
-  document.getElementById('prog-label').textContent = `Q${n} / ${questions.length}`;
-  const pct = Math.round((cur / questions.length) * 100);
-  document.getElementById('prog-pct').textContent = pct + '%';
-  document.getElementById('prog-bar').style.width  = pct + '%';
-  document.getElementById('btn-back').style.display = cur > 0 ? 'inline-flex' : 'none';
-  const card = document.querySelector('.q-card');
-  card.style.animation = 'none';
-  requestAnimationFrame(() => { card.style.animation = 'fadeIn .4s ease'; });
+function renderPage() {
+  const page = PAGES_CONFIG[curPage];
+  const [start, end] = page.range;
+
+  document.getElementById('page-indicator').textContent = `PAGE ${curPage + 1} / 3`;
+  document.getElementById('page-theme').textContent     = page.title;
+  document.getElementById('prog-bar').style.width       = (curPage / 3 * 100) + '%';
+
+  document.getElementById('q-list').innerHTML = questions.slice(start, end + 1).map((q, i) => {
+    const idx = start + i;
+    const av  = answers[idx];
+    return `<div class="q-item${av !== undefined ? ' answered' : ''}" id="qi-${idx}">
+      <div class="q-num-badge">Q${idx + 1}</div>
+      <p class="q-item-text">${q.text}</p>
+      ${q.note ? `<p class="q-item-note">${q.note}</p>` : ''}
+      <div class="q-item-opts">
+        <button class="opt-btn${av===2?' sel':''}" onclick="selectAns(${idx},2)">はい</button>
+        <button class="opt-btn${av===1?' sel':''}" onclick="selectAns(${idx},1)">どちらでも</button>
+        <button class="opt-btn${av===0?' sel':''}" onclick="selectAns(${idx},0)">いいえ</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('btn-prev').style.display = curPage > 0 ? 'inline-flex' : 'none';
+  checkReady();
 }
 
-function answer(val) {
-  if (answers[cur] !== undefined) scores[questions[cur].type] -= answers[cur];
-  answers[cur] = val;
-  scores[questions[cur].type] += val;
-  cur++;
-  if (cur >= questions.length) { showLoading(); } else { renderQ(); }
+function selectAns(idx, val) {
+  const type = questions[idx].type;
+  if (answers[idx] !== undefined) scores[type] -= answers[idx];
+  answers[idx] = val;
+  scores[type] += val;
+
+  const item = document.getElementById('qi-' + idx);
+  item.classList.add('answered');
+  item.querySelectorAll('.opt-btn').forEach((btn, i) => {
+    btn.classList.toggle('sel', [2,1,0][i] === val);
+  });
+  checkReady();
 }
 
-function goBack() {
-  if (cur <= 0) return;
-  cur--;
-  if (answers[cur] !== undefined) { scores[questions[cur].type] -= answers[cur]; answers[cur] = undefined; }
-  renderQ();
+function checkReady() {
+  const [start, end] = PAGES_CONFIG[curPage].range;
+  const ready = answers.slice(start, end + 1).every(a => a !== undefined);
+  const btn   = document.getElementById('btn-next');
+  btn.classList.toggle('ready', ready);
+  btn.textContent = curPage === 2 ? '診断する' : '次のページへ →';
+}
+
+function nextPage() {
+  if (!document.getElementById('btn-next').classList.contains('ready')) return;
+  if (curPage < 2) { curPage++; renderPage(); window.scrollTo({ top:0, behavior:'smooth' }); }
+  else { showLoading(); }
+}
+
+function prevPage() {
+  if (curPage > 0) { curPage--; renderPage(); window.scrollTo({ top:0, behavior:'smooth' }); }
 }
 
 function showLoading() {
@@ -391,13 +448,15 @@ function showLoading() {
   setTimeout(showResult, 1800);
 }
 
+/* ── Result ── */
 function showResult() {
-  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
-  const [topKey] = sorted[0];
+  const typeScores = { kikyo:scores.kikyo, kitai:scores.kitai, oketsu:scores.oketsu, kekkyo:scores.kekkyo, suitai:scores.suitai };
+  const sorted  = Object.entries(typeScores).sort((a,b) => b[1]-a[1]);
+  const [topKey]        = sorted[0];
   const [subKey, subScore] = sorted[1];
   const t = TYPES[topKey];
   const s = TYPES[subKey];
-  const MAX = 6;
+  const MAX    = 6;
   const labels = { kikyo:'気虚', kitai:'気滞', oketsu:'瘀血', kekkyo:'血虚', suitai:'水滞' };
 
   const hero = document.getElementById('res-hero');
@@ -420,14 +479,27 @@ function showResult() {
 
   document.getElementById('res-desc').innerHTML =
     t.desc + `<p style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--text-sub);line-height:1.9;">【体型の傾向】${t.bodytype}</p>`;
-  document.getElementById('res-symptoms').innerHTML = t.symptoms.map(s => `<span class="tag">${s}</span>`).join('');
+  document.getElementById('res-symptoms').innerHTML = t.symptoms.map(sy => `<span class="tag">${sy}</span>`).join('');
   document.getElementById('res-advice').innerHTML = t.advice.map(([icon,label,text]) =>
     `<div class="adv-item"><div class="adv-icon">${icon}</div><div><span class="adv-label">${label}</span><div class="adv-body">${text}</div></div></div>`
   ).join('');
   document.getElementById('res-scores').innerHTML = sorted.map(([key,sc]) =>
     `<div class="sbar"><div class="sbar-name">${labels[key]}</div><div class="sbar-track"><div class="sbar-fill" style="width:0%;background:${TYPES[key].color}" data-w="${(sc/MAX*100).toFixed(1)}%"></div></div><div class="sbar-val">${sc}/${MAX}</div></div>`
   ).join('');
-  const kampoKey = KAMPO_MAP[topKey + '-' + (subScore >= 2 ? subKey : 'none')];
+
+  /* 漢方選定: 虚実スコアで防風通聖散・防己黄耆湯を優先判定 */
+  const q17 = answers[16];
+  const q18 = answers[17];
+  const jTotal = scores.jitsukyo;
+  let kampoKey;
+  if (q17 === 2 || (jTotal >= 4 && q17 >= 1)) {
+    kampoKey = 'bofutsu';
+  } else if (q18 === 2 && (topKey === 'suitai' || topKey === 'kikyo')) {
+    kampoKey = 'boio';
+  } else {
+    kampoKey = KAMPO_MAP[topKey + '-' + (subScore >= 2 ? subKey : 'none')];
+  }
+
   const kampo = KAMPO_INFO[kampoKey];
   document.getElementById('res-kampo').textContent = kampo.num + ' ' + kampo.name;
   document.getElementById('res-kampo-body').innerHTML =
@@ -439,7 +511,8 @@ function showResult() {
 }
 
 function shareResult() {
-  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const typeScores = { kikyo:scores.kikyo, kitai:scores.kitai, oketsu:scores.oketsu, kekkyo:scores.kekkyo, suitai:scores.suitai };
+  const sorted = Object.entries(typeScores).sort((a,b) => b[1]-a[1]);
   const t = TYPES[sorted[0][0]];
   const text = `【気血水 体質診断】\n\n私の体質タイプは「${t.icon} ${t.name}」でした！\n\n${t.catch}\n\n#気血水診断 #東洋医学 #体質診断`;
   if (navigator.share) { navigator.share({ text }); }
